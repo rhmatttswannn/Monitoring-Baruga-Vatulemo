@@ -1,0 +1,140 @@
+/* Custom CSS for 3-Phase Electricity Monitoring Dashboard - Baruga Vatulemo Ultra-Modern Elegant Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --phase-r: #ea580c; /* Vibrant Orange */
+  --phase-s: #d97706; /* Warm Amber */
+  --phase-t: #059669; /* Emerald Green */
+  --bg-bright: #f8fafc;
+  --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.92) 100%);
+  --card-border: rgba(226, 232, 240, 0.8);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at 10% 10%, #f0fdf4 0%, #f8fafc 40%, #fff7ed 100%);
+  color: #0f172a;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Glassmorphism Modern Elegant Cards */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.90) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.02);
+  border-radius: 1.25rem;
+}
+
+.glass-panel-hover {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (min-width: 641px) {
+  .glass-panel-hover:hover {
+    border-color: rgba(16, 185, 129, 0.35);
+    transform: translateY(-3px) scale(1.003);
+    box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.12), 0 8px 16px -4px rgba(249, 115, 22, 0.06);
+  }
+}
+
+/* Phase Glow Cards (Phase R, S, T) */
+.phase-r-glow {
+  border-top: 4px solid #ea580c !important;
+  box-shadow: 0 10px 28px -6px rgba(234, 88, 12, 0.12), 0 2px 6px rgba(0,0,0,0.02);
+}
+.phase-s-glow {
+  border-top: 4px solid #d97706 !important;
+  box-shadow: 0 10px 28px -6px rgba(217, 119, 6, 0.12), 0 2px 6px rgba(0,0,0,0.02);
+}
+.phase-t-glow {
+  border-top: 4px solid #059669 !important;
+  box-shadow: 0 10px 28px -6px rgba(5, 150, 105, 0.12), 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.text-phase-r { color: #ea580c; }
+.text-phase-s { color: #d97706; }
+.text-phase-t { color: #059669; }
+
+.bg-phase-r { background-color: #ea580c; }
+.bg-phase-s { background-color: #d97706; }
+.bg-phase-t { background-color: #059669; }
+
+/* Custom Metric Pill Badges */
+.metric-pill-r {
+  background: linear-gradient(135deg, rgba(255, 237, 213, 0.9) 0%, rgba(254, 215, 170, 0.7) 100%);
+  border: 1px solid rgba(251, 146, 60, 0.35);
+}
+.metric-pill-s {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.9) 0%, rgba(253, 230, 138, 0.7) 100%);
+  border: 1px solid rgba(252, 211, 77, 0.35);
+}
+.metric-pill-t {
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.9) 0%, rgba(167, 243, 208, 0.7) 100%);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+}
+
+/* Custom Scrollbar for Light Mode */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Gauge bar animation */
+.progress-bar-fill {
+  transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+  border-radius: 9999px;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+/* Canvas styling */
+#phasorCanvas {
+  background: radial-gradient(circle, #ffffff 0%, #f8fafc 70%, #f0fdf4 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  max-width: 100%;
+  height: auto;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+}
+
+/* Mobile Responsiveness Fine-Tuning */
+@media (max-width: 640px) {
+  body {
+    font-size: 13.5px;
+  }
+  .glass-panel {
+    border-radius: 0.9rem;
+    padding: 0.85rem !important;
+  }
+  .mobile-chart-h {
+    height: 200px !important;
+  }
+  /* Hide scrollbars on horizontal action chip bars on mobile */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
